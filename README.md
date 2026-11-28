@@ -7,6 +7,12 @@ custom plasmoids.
 
 **Note: This is an alpha project. By now, it only was tested on Kubuntu 16.04 LTS.**
 
+> Fork comment:
+> 
+> This is a port for Plasma 6.x. It still works on Kubuntu 26.10 (Plasma 6.7.5).
+>
+> tl;dr: `kpackagetool6 -t Plasma/Applet --install plasmoid`
+
 ## What is implemented
 
 - Submenus nesting ('--').

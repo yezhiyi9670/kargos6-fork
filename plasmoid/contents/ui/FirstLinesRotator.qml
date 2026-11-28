@@ -194,7 +194,6 @@ Row {
             property var item
             property var defaultFontFamily
             property var defaultFontSize
-            property var defaultColor
 
             function update() {
                 item = getCurrentItem();
@@ -212,10 +211,6 @@ Row {
                         font.pointSize = item.size;
                     else
                         font.pointSize = defaultFontSize;
-                    if (item.color !== undefined)
-                        color = item.color;
-                    else
-                        color = label.defaultColor;
                 } else {
                     text = 'starting nothing...';
                 }
@@ -225,13 +220,13 @@ Row {
 
             text: 'starting...'
             textFormat: Text.RichText
+            color: (item && item.color !== undefined) ? item.color : Kirigami.Theme.textColor
             anchors.verticalCenter: parent.verticalCenter
             elide: (labelMaxWidth > 0) ? Text.ElideRight : Text.ElideNone
             width: (labelMaxWidth > 0) ? labelMaxWidth : label.implicitWidth
             Component.onCompleted: {
                 defaultFontFamily = font.family;
                 defaultFontSize = font.pointSize;
-                defaultColor = color + ''; //append '' to avoid binding to color property, we want just to intialize it.
                 update();
                 if (Plasmoid.configuration.rotation > 0)
                     rotationTimer.running = true;
